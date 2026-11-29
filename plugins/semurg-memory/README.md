@@ -1,53 +1,21 @@
-# Semurg Memory: a plugin for Claude Code and Cursor
+# Semurg memory for Claude Code and Cursor
 
-Your AI forgets. Semurg gives every AI agent one memory that lasts, shared across your tools and your team, with sources.
+A memory your AI agents keep: cites its source, says when it does not know.
 
-This plugin connects Claude Code or Cursor to your Semurg memory over MCP and adds a skill that tells the agent when to use it: look up what
-the memory already holds before starting a task, store decisions and facts as it works, and answer with the cited source, or say plainly that
-nothing is stored.
+This plugin adds one MCP server entry, your own Semurg node, and a skill that tells the assistant when to remember, ask and forget. It
+runs no program and keeps nothing by itself: the assistant stores something only when it calls a memory tool, and you see every call.
+Your sessions (your prompts and the assistant's replies) are not kept. If session keeping is offered later, it will be off until you
+switch it on.
 
-## What it runs and what it sends
+What you remember is sent only to the address you enter: your own Semurg node (a fresh node answers at http://127.0.0.1:4000 on the same
+machine). Nothing is sent to Semurg. Install the node first: `curl -fsSL https://one.semurg.io/install | sudo bash`. The plugin asks for
+your node's address, a token, and a memory space. You can give it an agent token limited to the spaces it may use instead of the node's
+main token.
 
-The plugin runs no program. It adds one MCP server entry (HTTP) and one skill. Everything the agent remembers or asks is sent only to the
-address you enter, your own Semurg memory (a fresh install serves `http://127.0.0.1:4000/v1/mcp`), with your API token. Nothing is sent to
-Semurg or to anyone else.
+Semurg is disk-based: your data lives on NVMe drives, and RAM is a bounded cache, so you need far less RAM for the same work.
 
-## 1. Get a Semurg memory
+Install in Claude Code: `/plugin marketplace add One-Semurg/semurg-mcp`, then `/plugin install semurg-memory@semurg`.
 
-On a Linux x86_64 machine you control (read the script first with the first line):
+Not for customer data or secrets yet: stored data is not encrypted at rest.
 
-    curl -fsSL https://one.semurg.io/install | less
-    curl -fsSL https://one.semurg.io/install | sudo bash
-
-The installer prints your API token (also saved in `~/.config/semurg/token`). A Docker image is on https://one.semurg.io/develop.
-
-## 2. Install the plugin
-
-**Claude Code**
-
-    /plugin marketplace add One-Semurg/semurg-mcp
-    /plugin install semurg-memory@semurg
-
-Claude Code asks for three values: your Semurg address (default `http://127.0.0.1:4000/v1/mcp`), your API token (stored in your system's
-secure credential store, never in a settings file) and the memory scope (default `default`; agents that use the same scope share what is
-stored). Change them later in `/config`.
-
-**Cursor**
-
-Install Semurg Memory from the Cursor Marketplace, then set `SEMURG_URL`, `SEMURG_API_TOKEN` and `SEMURG_SCOPE` under Plugins in the
-dashboard (or at install, with Configure).
-
-## 3. Check it works
-
-Ask the agent: "Remember that the staging database moved to db2 on Monday because of the disk alert." Then, in a new session: "Where is the
-staging database, and why?" The answer cites the passage it was stored from.
-
-## Tools
-
-The memory server gives the agent tools to remember, recall, ask for context, relate, forget and check the ontology (`memory_remember`,
-`memory_recall`, `memory_context`, `memory_relate`, `memory_forget`, `memory_status`, and more). Every answer says its state:
-`answered`, `nothing_stored` or `could_not_judge`. Full reference: https://one.semurg.io/agents
-
-## Licence
-
-Apache-2.0, see the repository's LICENSE.
+Privacy: https://one.semurg.io/privacy · Support: https://one.semurg.io/contact

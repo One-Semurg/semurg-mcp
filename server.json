@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.semurg/agent-memory",
+  "title": "Semurg memory",
+  "description": "A memory your AI agents keep: cites its source, says when it does not know.",
+  "version": "11.195.20261129",
+  "websiteUrl": "https://one.semurg.io/for-agents",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "semurg",
+      "version": "0.1.6",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "description": "Your Semurg node (http://127.0.0.1:4000 by default)",
+          "default": "http://127.0.0.1:4000",
+          "name": "SEMURG_URL"
+        },
+        {
+          "description": "Your node API token",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SEMURG_API_TOKEN"
+        },
+        {
+          "description": "A default memory scope for this connection",
+          "name": "SEMURG_SCOPE"
+        }
+      ]
+    }
+  ]
+}
