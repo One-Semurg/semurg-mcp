@@ -9,7 +9,7 @@ entry. Ask the user before running anything with `sudo`.
 
 ## Step 1: install the node (ask the user first: it needs sudo)
 ```
-curl -fsSL https://one.semurg.io/install | sudo bash
+curl -fsSL https://one.semurg.io/install/coding-agents | sudo bash
 ```
 Wait for the SUCCESS banner. The installer never prints the API token.
 

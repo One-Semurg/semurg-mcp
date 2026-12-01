@@ -17,7 +17,7 @@ off until you switch it on.
 ## 1. Install the node (Linux, one line)
 
 ```
-curl -fsSL https://one.semurg.io/install | sudo bash
+curl -fsSL https://one.semurg.io/install/coding-agents | sudo bash
 ```
 
 The installer ends by saying where your node's API token is stored. It never prints the token. Read it into your shell:

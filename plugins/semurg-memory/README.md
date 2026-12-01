@@ -8,7 +8,7 @@ Your sessions (your prompts and the assistant's replies) are not kept. If sessio
 switch it on.
 
 What you remember is sent only to the address you enter: your own Semurg node (a fresh node answers at http://127.0.0.1:4000 on the same
-machine). Nothing is sent to Semurg. Install the node first: `curl -fsSL https://one.semurg.io/install | sudo bash`. The plugin asks for
+machine). Nothing is sent to Semurg. Install the node first: `curl -fsSL https://one.semurg.io/install/coding-agents | sudo bash`. The plugin asks for
 your node's address, a token, and a memory space. You can give it an agent token limited to the spaces it may use instead of the node's
 main token.
 

@@ -1,7 +1,7 @@
 {
   "name": "semurg-memory",
   "version": "0.3.0",
-  "description": "A memory your AI agents keep: cites its source, says when it does not know. Needs a Semurg node: curl -fsSL https://one.semurg.io/install | sudo bash",
+  "description": "A memory your AI agents keep: cites its source, says when it does not know. Needs a Semurg node: curl -fsSL https://one.semurg.io/install/coding-agents | sudo bash",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "semurg": {
