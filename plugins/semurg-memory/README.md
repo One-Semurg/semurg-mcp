@@ -16,6 +16,6 @@ Semurg is disk-based: your data lives on NVMe drives, and RAM is a bounded cache
 
 Install in Claude Code: `/plugin marketplace add One-Semurg/semurg-mcp`, then `/plugin install semurg-memory@semurg`.
 
-Not for customer data or secrets yet: stored data is not encrypted at rest.
+Keep secrets, passwords, keys and other people's personal data out of it.
 
 Privacy: https://one.semurg.io/privacy · Support: https://one.semurg.io/contact

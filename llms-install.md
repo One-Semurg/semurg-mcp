@@ -51,5 +51,5 @@ Ask the user for something to remember, store it with memory_remember (scope "de
 ## What is kept
 Nothing here records the user's sessions. The node keeps only what you store on purpose with memory_remember.
 
-## Not yet
-Not for customer data or secrets yet: memory is not encrypted at rest. Tell the user this.
+## What to keep out of the memory
+Tell the user to keep secrets, passwords, keys and other people's personal data out of the memory.

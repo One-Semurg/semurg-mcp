@@ -8,7 +8,7 @@ Install in one line; the first node is free.
 
 **Semurg is disk-based:** your data lives on NVMe drives, and RAM is a bounded cache, so you need far less RAM for the same work.
 
-**Not yet:** not for customer data or secrets: stored data is not encrypted at rest.
+**Keep out of it:** secrets, passwords, keys and other people's personal data.
 
 **Your sessions are not kept.** Nothing in this repository records your prompts or your assistant's replies. Your node keeps only what
 your assistant stores on purpose with `memory_remember`, and you see every such call. If session keeping is offered later, it will be
