@@ -4,7 +4,7 @@ Your agent starts every session from zero and re-learns the project. Semurg give
 from, shared by every agent you connect. Every answer cites its source, or says nothing is stored.
 
 [![Semurg release](https://img.shields.io/badge/Semurg-r11.197-c0392b)](https://one.semurg.io/install)
-[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.semurg%2Fagent--memory-2b6cb0)](https://registry.modelcontextprotocol.io/v0/servers?search=io.semurg/agent-memory)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.semurg%2Fagent--memory-2b6cb0)](https://registry.modelcontextprotocol.io/v0/servers?search=io.semurg/agent-memory&version=latest)
 [![Licence of this repository](https://img.shields.io/badge/licence-Apache--2.0-555)](LICENSE)
 [![Listed on Glama](https://img.shields.io/badge/Glama-semurg--mcp-555)](https://glama.ai/mcp/servers/One-Semurg/semurg-mcp)
 
@@ -26,7 +26,7 @@ credits bought ahead (all taxes included); the memory is held in Singapore, and 
 
 ### Your own node: free, on a Linux server you run
 
-Linux x86-64 with 8 GB of memory, one line:
+Linux x86-64 with 4 GB of memory, one line:
 
 ```
 curl -fsSL https://one.semurg.io/install/coding-agents | sudo bash
