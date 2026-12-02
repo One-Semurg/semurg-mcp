@@ -1,6 +1,6 @@
 # Semurg memory
 
-A memory your AI agents keep: cites its source, says when it does not know.
+Memory your AI agents keep: answers cite sources, or say nothing is stored.
 
 Semurg gives an AI agent a memory that outlives its session, on a machine you run. The agent stores facts, relationships and documents,
 and finds them in later sessions or from another agent, each with its source. Answers say answered, nothing stored, or could not judge.

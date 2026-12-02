@@ -9,7 +9,7 @@
     {
       "name": "semurg-memory",
       "source": "./plugins/semurg-memory",
-      "description": "A memory your AI agents keep: cites its source, says when it does not know. Connects Claude Code to your own Semurg node over MCP."
+      "description": "Memory your AI agents keep: answers cite sources, or say nothing is stored. Connects Claude Code to your own Semurg node over MCP."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.semurg/agent-memory",
   "title": "Semurg memory",
-  "description": "A memory your AI agents keep: cites its source, says when it does not know.",
+  "description": "Memory your AI agents keep: answers cite sources, or say nothing is stored.",
   "version": "11.195.20261129",
   "websiteUrl": "https://one.semurg.io/for-agents",
   "packages": [

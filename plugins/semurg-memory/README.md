@@ -1,6 +1,6 @@
 # Semurg memory for Claude Code and Cursor
 
-A memory your AI agents keep: cites its source, says when it does not know.
+Memory your AI agents keep: answers cite sources, or say nothing is stored.
 
 This plugin adds one MCP server entry, your own Semurg node, and a skill that tells the assistant when to remember, ask and forget. It
 runs no program and keeps nothing by itself: the assistant stores something only when it calls a memory tool, and you see every call.

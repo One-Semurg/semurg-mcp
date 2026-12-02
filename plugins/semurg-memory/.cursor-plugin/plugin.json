@@ -1,6 +1,6 @@
 {
   "name": "semurg-memory",
-  "description": "A memory your AI agents keep: cites its source, says when it does not know. Connects Cursor to your own Semurg node over MCP. It runs no program and keeps nothing by itself.",
+  "description": "Memory your AI agents keep: answers cite sources, or say nothing is stored. Connects Cursor to your own Semurg node over MCP. It runs no program and keeps nothing by itself.",
   "version": "0.3.0",
   "author": {
     "name": "Semurg"
