@@ -1,48 +1,62 @@
 # Semurg memory
 
-Memory your AI agents keep: answers cite sources, or say nothing is stored.
+Your agent starts every session from zero and re-learns the project. Semurg gives it a memory it keeps: what it learns, with where it came
+from, shared by every agent you connect. Every answer cites its source, or says nothing is stored.
 
-Semurg gives an AI agent a memory that outlives its session, on a machine you run. The agent stores facts, relationships and documents,
-and finds them in later sessions or from another agent, each with its source. Answers say answered, nothing stored, or could not judge.
-Install in one line; the first node is free.
-
-**Semurg is disk-based:** your data lives on NVMe drives, and RAM is a bounded cache, so you need far less RAM for the same work.
+[![Semurg release](https://img.shields.io/badge/Semurg-r11.197-c0392b)](https://one.semurg.io/install)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.semurg%2Fagent--memory-2b6cb0)](https://registry.modelcontextprotocol.io/v0/servers?search=io.semurg/agent-memory)
+[![Licence of this repository](https://img.shields.io/badge/licence-Apache--2.0-555)](LICENSE)
 
 **Keep out of it:** secrets, passwords, keys and other people's personal data.
 
-**Your sessions are not kept.** Nothing in this repository records your prompts or your assistant's replies. Your node keeps only what
-your assistant stores on purpose with `memory_remember`, and you see every such call.
+## Two ways to run it
 
-## 1. Install the node (Linux, one line)
+### Semurg Cloud: nothing to install
+
+1. Sign up at **https://one.semurg.io/cloud** with your e-mail. Your key is shown once; a new account starts with 1,000 free credits.
+2. Paste one line. In Claude Code:
+
+```
+claude mcp add --scope user --transport http semurg https://one.semurg.io/v1/api/mcp --header "Authorization: Bearer <your key>"
+```
+
+The cloud page fills that line in with your key, and has the line for Codex, Gemini CLI and Cursor. You pay for the calls you make, with
+credits bought ahead (all taxes included); the memory is held in Singapore, and you can export it at any time, free.
+
+### Your own node: free, on a Linux server you run
+
+Linux x86-64 with 8 GB of memory, one line:
 
 ```
 curl -fsSL https://one.semurg.io/install/coding-agents | sudo bash
 ```
 
-The installer ends by saying where your node's API token is stored. It never prints the token. Read it into your shell:
+The installer ends by saying where your node's API token is kept; it never prints the token. Read it into your shell:
 
 ```
 export SEMURG_API_TOKEN=$(sudo grep '^SEMURG_API_TOKEN=' /etc/semurg/semurg.env | cut -d= -f2-)
 ```
 
 Better still, give each assistant its own agent token, limited to reading or writing and to the memory spaces you name
-(https://one.semurg.io/llms.txt shows how).
+(https://one.semurg.io/llms.txt shows how). The first node is free forever.
 
-## 2. Connect your assistant
+## Connect your assistant (your own node)
 
-| Assistant | How |
-|---|---|
-| Claude Code | `/plugin marketplace add One-Semurg/semurg-mcp`, then `/plugin install semurg-memory@semurg`: adds the memory tools and a skill; it keeps nothing by itself |
-| Claude Code, tools only | `claude mcp add-json --scope user semurg '{"type":"http","url":"http://127.0.0.1:4000/v1/mcp","headers":{"Authorization":"Bearer ${SEMURG_API_TOKEN}","X-Semurg-Scope":"default"}}'` |
-| Cursor | [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=semurg&config=eyJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjQwMDAvdjEvbWNwIiwiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoiQmVhcmVyICR7ZW52OlNFTVVSR19BUElfVE9LRU59IiwiWC1TZW11cmctU2NvcGUiOiJkZWZhdWx0In19) (start Cursor from the shell that holds `SEMURG_API_TOKEN`) |
-| Gemini CLI | `gemini extensions install https://github.com/One-Semurg/semurg-mcp` |
-| Codex CLI | `codex mcp add semurg --url http://127.0.0.1:4000/v1/mcp --bearer-token-env-var SEMURG_API_TOKEN` |
-| Cline | ask Cline to install this repository: `llms-install.md` walks it through |
-| Anything else | https://one.semurg.io/llms.txt lists the entry for each client |
+| Assistant | How | Tested |
+|---|---|---|
+| Claude Code | `/plugin marketplace add One-Semurg/semurg-mcp`, then `/plugin install semurg-memory@semurg`: the memory tools and a skill; it keeps nothing by itself | |
+| Claude Code, tools only | `claude mcp add-json --scope user semurg '{"type":"http","url":"http://127.0.0.1:4000/v1/mcp","headers":{"Authorization":"Bearer ${SEMURG_API_TOKEN}","X-Semurg-Scope":"default"}}'` | connected on r11.196 |
+| Cursor | [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=semurg&config=eyJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjQwMDAvdjEvbWNwIiwiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoiQmVhcmVyICR7ZW52OlNFTVVSR19BUElfVE9LRU59IiwiWC1TZW11cmctU2NvcGUiOiJkZWZhdWx0In19) (start Cursor from the shell that holds `SEMURG_API_TOKEN`) | |
+| Gemini CLI | `gemini extensions install https://github.com/One-Semurg/semurg-mcp`; start it in your project folder and trust the folder when it asks | connected on r11.196 |
+| Codex CLI | `codex mcp add semurg --url http://127.0.0.1:4000/v1/mcp --bearer-token-env-var SEMURG_API_TOKEN` | |
+| OpenCode | the `opencode.json` block on https://one.semurg.io/agents#opencode | connected on r11.197 |
+| Cline | ask Cline to install this repository: `llms-install.md` walks it through | |
+| Agent frameworks | a complete program for each (LangChain, CrewAI, OpenAI Agents SDK, LlamaIndex, Google ADK, Pydantic AI, AutoGen, Mastra, Vercel AI SDK) on https://one.semurg.io/agents | run on r11.196 / r11.197 |
+| Anything else | https://one.semurg.io/llms.txt lists the entry for each client | |
 
 Except for Cline, whose settings file holds the token, the token stays in your environment and no configuration file holds it.
 
-## 3. Use it
+## Try it
 
 Ask your assistant to remember something, then ask about it in a new session:
 
@@ -50,18 +64,33 @@ Ask your assistant to remember something, then ask about it in a new session:
 >
 > (new session) Where is the staging database now?
 
-The five tools: `memory_resume` (what this session should know first), `memory_ask` (a question, answered with sources),
-`memory_changes` (what changed since a point), `memory_remember` (store text, facts and files), `memory_forget` (remove).
+Then ask about something you never told it: the answer says nothing is stored, instead of a guess.
 
-## Where your memory lives
+## The five tools
 
-On your node, at the address you connected (by default `127.0.0.1`, this machine). Your memory is not sent to Semurg. See PRIVACY.md.
+`memory_resume` (what this session should know first), `memory_ask` (a question, answered with sources), `memory_changes` (what changed
+since a point), `memory_remember` (store text, facts and files), `memory_forget` (remove).
 
-## Licence
+## Why teams use it
 
-The files in this repository: Apache License 2.0 (LICENSE). The Semurg node is licensed separately; its first node is free forever:
-https://one.semurg.io/terms
+- **The memory stays where you run it:** on your own servers, or held for you in Semurg Cloud.
+- **One memory for every agent** you connect, in Claude Code today and in Codex tomorrow.
+- **Answers you can check:** each one cites its source, or says nothing is stored.
+- **Nothing confirmed is lost** when a node is stopped or killed.
+- **The first node is free forever.**
 
-Links: https://one.semurg.io · https://one.semurg.io/for-agents · https://one.semurg.io/llms.txt · https://one.semurg.io/privacy
+## Build with it
 
-Listed on Glama: https://glama.ai/mcp/servers/@One-Semurg/semurg-mcp
+- [Blueprints](https://github.com/One-Semurg/semurg-blueprints): working examples, each with the release it ran on.
+- The framework programs and every connect line: https://one.semurg.io/agents
+- For agents: https://one.semurg.io/llms.txt
+
+## Get help
+
+Open an issue on this repository (the forms ask what you ran and what happened), or write to us: https://one.semurg.io/contact.
+Security reports: see [SECURITY.md](SECURITY.md). Need help with a pilot or a cluster: https://one.semurg.io/consulting.
+
+---
+The lines on this page were run on Semurg releases r11.196 and r11.197 (2 December 2026). Nothing in this repository records your prompts or your
+assistant's replies; see [PRIVACY.md](PRIVACY.md). This repository is Apache-2.0 ([LICENSE](LICENSE)); the Semurg node is licensed
+separately, first node free forever: https://one.semurg.io/terms
