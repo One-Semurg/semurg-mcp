@@ -38,20 +38,19 @@ The plugins and connection files in this repository run no program and keep noth
 assistant stores on purpose with `memory_remember` (text, facts, files), usually because you asked it to remember something; every such
 call is visible in your assistant. To stop it, ask your assistant not to store, or remove the connection.
 
-Your sessions (your prompts and the assistant's replies) are not kept. If session keeping is offered later, it will be off until you
-switch it on.
+Your sessions (your prompts and the assistant's replies) are not kept.
 
 ## Removing memory
 
 - One item: ask your assistant to forget it (`memory_forget`).
 - Everything: uninstall the node. Its data directory is on your machine and is yours to delete.
 
-## Not yet
+## Keep it safe
 
-- Memory is not encrypted at rest on the node.
-- The node's main token reaches all of its memory: give each agent its own agent token instead, limited to reading or writing and to the
-  memory spaces you name.
-- Do not store customer data, secrets or other people's personal data in it yet.
+- Run your node on an encrypted disk.
+- Give each agent its own agent token, limited to reading or writing and to the memory spaces you name: the node's main token
+  reaches all of its memory.
+- Keep secrets, passwords, keys and other people's personal data out of it.
 
 ## Contact
 
