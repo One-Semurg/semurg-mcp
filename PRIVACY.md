@@ -1,12 +1,12 @@
 # Privacy: what Semurg memory keeps, where, and how to remove it
 
 This page covers the Semurg node you install and the plugins and connection files in this repository.
-A hosted Semurg memory service does not exist yet. It will have its own policy before it opens.
+Semurg Cloud, the hosted memory, is covered by https://one.semurg.io/privacy (the section "If you use Semurg Cloud").
 
 ## Where your memory is kept
 
 On your own Semurg node: the machine you installed it on, at the address your assistant connects to (by default `127.0.0.1`, the same
-machine). Semurg the company does not receive your memory, your prompts or your token.
+machine). On your own node, Semurg the company does not receive your memory, your prompts or your token.
 
 ## What your node sends to Semurg
 
